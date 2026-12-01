@@ -2243,6 +2243,18 @@ input[type="range"].roi-range::-moz-range-thumb {
           </div>
         </div>
 
+        <div class="pcard" onclick="openCaseStudy('n8n-expense-liquidation')">
+          <div class="pcard-thumb">
+            <img src="projects/N8n/Expense Liquidation System/wf4-ai-receipt-checker.png" alt="Expense Liquidation and Receipt Matching System" loading="lazy">
+            <div class="pcard-thumb-overlay"><div class="pcard-zoom-icon">View Case Study →</div></div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">Expense Liquidation &amp; Receipt Matching System</div>
+            <p class="pcard-desc">A cash-advance liquidation system built as 8 connected n8n workflows — approved expense PDFs fill the right company’s liquidation sheet, AI reads receipt photos and matches them to expense lines, and reminders chase missing receipts on their own.</p>
+            <div class="pcard-tags"><span class="tag">n8n</span><span class="tag">Google Drive</span><span class="tag">AI Receipt Reading</span><span class="tag">Google Sheets</span></div>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -3177,6 +3189,38 @@ const CASE_STUDIES = {
       { src: 'projects/N8n/Solar Sales Pipeline/wf5-follow-up-monitor.png', caption: 'Workflow 5 — Proposal and Payment Follow-up Monitor' },
       { src: 'projects/N8n/Solar Sales Pipeline/wf6a-package-change-request.png', caption: 'Workflow 6A — Customer Package Change Request' },
       { src: 'projects/N8n/Solar Sales Pipeline/wf6b-revision-approval.png', caption: 'Workflow 6B — Proposal Revision Approval' }
+    ]
+  },
+  'n8n-expense-liquidation': {
+    title: 'Expense Liquidation & Receipt Matching System',
+    badge: '8 connected n8n workflows',
+    summary: 'A cash-advance liquidation system for Meridian Power Group, a renewable energy group with three companies, built as 8 connected n8n workflows. An approved expense PDF dropped into Google Drive becomes a filled-in liquidation sheet on the right company’s template. Employees drop receipt photos, screenshots, or PDFs into category folders, AI reads each one, matches it to the right expense lines, and updates the sheet — with reminders for missing receipts, emails for declined ones, and error alerts for the team.',
+    tools: ['n8n', 'Google Drive', 'Google Sheets API', 'n8n Data Tables', 'OpenRouter (AI receipt reading)', 'Gmail', 'pdf-lib'],
+    challenge: 'Every cash advance had to be liquidated by hand. For each approved expense, finance retyped the line items into the liquidation sheet of the right company, chased employees for receipts, checked every receipt against the line amounts, and filed it in the right folder. Receipts came in as phone photos, screenshots, and scanned PDFs — sometimes many pages in one file — duplicates slipped through, and nobody could see at a glance which expenses were still missing receipts.',
+    approach: 'Eight n8n workflows split the job into small, reliable steps: multi-page PDFs are split into one file per page → each approved expense PDF is read, the company is picked from its BILL TO, and a copy of that company’s liquidation template is filled in and filed under Liquidation / year / month / Expense # → every expense line is saved to an n8n Data Table as a receipt checklist → a folder watcher checks the receipt category folders every minute and sends new files to the receipt checker → the checker reads text PDFs directly and sends photos and scans to an AI vision model, then matches each receipt to the expense lines by amount, renames it, moves it to the expense folder, and writes the status and category amount onto the sheet → a daily reminder emails whoever uploaded the expense until every receipt is in → a monthly cleanup clears finished records, and an error workflow emails the team if anything fails.',
+    before: ['Line items retyped into a liquidation sheet for every expense', 'Picking the right company template by hand', 'Chasing employees for receipts one by one', 'Checking every receipt against the line amounts manually', 'Duplicate receipts and misfiled photos slipping through'],
+    after: ['Expense PDF fills the right company’s sheet automatically', 'Folders created and filed by year, month, and expense number', 'AI reads photos, screenshots, and scanned receipts', 'Receipts matched to lines, renamed, and filed on their own', 'Automatic reminders until every receipt is in'],
+    architecture: [
+      { num: '1', title: 'Multi-Page PDF Splitter', desc: 'A PDF with several expenses is split into one PDF per page, so each page can be processed as its own expense' },
+      { num: '2', title: 'Expense PDF → Liquidation Sheet', desc: 'The expense PDF is parsed, the company template is picked from BILL TO, rows and columns are fitted to the line items, the sheet is filled in, and every line is saved as a receipt checklist' },
+      { num: '3', title: 'Receipt Folder Watcher', desc: 'Every minute, new files in the receipt category folders are logged as processing and sent to the checker, up to 10 at a time' },
+      { num: '4', title: 'AI Receipt Checker', desc: 'Reads each receipt (text PDF or AI vision), matches it to the expense lines, renames and files it, writes the status to the sheet, and declines duplicates or non-receipts with an email to the uploader' },
+      { num: '5', title: 'Missing Receipt Reminder', desc: 'Each morning, the person who uploaded the expense gets one email listing every line still missing a receipt, on day 2 and then every 2 days' },
+      { num: '6', title: 'Receipt Data Cleanup', desc: 'Once a month, fully matched expenses and receipts older than 90 days are removed from the data tables; the sheets and Drive folders stay as the record' },
+      { num: '7', title: 'Error Alerts', desc: 'Any failed run sends the team an email with the workflow name, the error message, and a link to the execution' },
+      { num: '8', title: 'AI Credit Low-Balance Alert', desc: 'Checks the AI credit balance every 2 hours on weekdays and emails once when it runs low, so receipt reading never stops unexpectedly' }
+    ],
+    obstacles: ['Receipts arrive as photos, screenshots, text PDFs, and scans — text PDFs are read directly, and only images and scans go to the AI vision model', 'One receipt can cover several lines and one line can need several receipts — matching works on totals and marks a line partial until it is fully covered', 'The same receipt can be uploaded twice — file checksums and receipt details catch duplicates, which are moved to a Declined folder with an email to the uploader', 'Each company has its own template, and some expenses have more than 14 lines or a new category — rows and category columns are added to the sheet on the fly', 'Google Drive can be slow, so a retry could leave a second sheet copy — extra copies are found and trashed automatically', 'Receipts that fit no expense yet are retried every hour, and declined only after 7 days'],
+    outcome: 'Finance no longer retypes line items or matches receipts by hand. Each expense gets its own filled-in liquidation sheet and folder, every line shows its receipt status, employees are reminded until their receipts are in, and the team is alerted the moment anything goes wrong.',
+    images: [
+      { src: 'projects/N8n/Expense Liquidation System/wf1-multi-page-pdf-splitter.png', caption: 'Workflow 1 — Multi-Page PDF Splitter' },
+      { src: 'projects/N8n/Expense Liquidation System/wf2-expense-pdf-liquidation-sheet.png', caption: 'Workflow 2 — Expense PDF → Liquidation Sheet' },
+      { src: 'projects/N8n/Expense Liquidation System/wf3-receipt-folder-watcher.png', caption: 'Workflow 3 — Receipt Folder Watcher' },
+      { src: 'projects/N8n/Expense Liquidation System/wf4-ai-receipt-checker.png', caption: 'Workflow 4 — AI Receipt Checker' },
+      { src: 'projects/N8n/Expense Liquidation System/wf5-missing-receipt-reminder.png', caption: 'Workflow 5 — Missing Receipt Reminder' },
+      { src: 'projects/N8n/Expense Liquidation System/wf6-receipt-data-cleanup.png', caption: 'Workflow 6 — Receipt Data Cleanup' },
+      { src: 'projects/N8n/Expense Liquidation System/wf7-error-alerts.png', caption: 'Workflow 7 — Error Alerts' },
+      { src: 'projects/N8n/Expense Liquidation System/wf8-ai-credit-low-balance-alert.png', caption: 'Workflow 8 — AI Credit Low-Balance Alert' }
     ]
   },
   'make-inventory-order': {
