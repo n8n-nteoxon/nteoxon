@@ -2246,7 +2246,7 @@ input[type="range"].roi-range::-moz-range-thumb {
           </div>
           <div class="pcard-body">
             <div class="pcard-title">Automating Xero Report Delivery to Asana</div>
-            <p class="pcard-desc">Pulls financial data from Xero, processes it via Google Sheets, then delivers formatted reports as Asana task attachments on a schedule — eliminating manual reporting overhead entirely.</p>
+            <p class="pcard-desc">Make.com scenario that pulls the weekly P&amp;L and cash flow from Xero, builds the report in Google Sheets, and drops it on the leadership task in Asana every Monday — no exports, no copy and paste, no reminders.</p>
             <div class="pcard-tags"><span class="tag">Xero</span><span class="tag">Asana</span><span class="tag">Google Sheets</span><span class="tag">Make.com</span></div>
           </div>
         </div>
@@ -3168,23 +3168,26 @@ const CASE_STUDIES = {
   },
   'make-xero-asana': {
     title: 'Automating Xero Report Delivery to Asana',
-    time: '3 days', saved: '10+ hrs/week',
-    summary: 'Pulls financial reports from Xero on a schedule, processes and formats the data through Google Sheets, then delivers the final report as an Asana task attachment — eliminating weekly manual export, formatting, and distribution entirely.',
-    tools: ['Make.com', 'Xero API', 'Google Sheets API', 'Asana API'],
-    challenge: 'The finance and ops team manually exported Xero reports every week, reformatted them in Google Sheets, and attached them to Asana tasks for the leadership review. The round trip took 2+ hours weekly and was consistently delayed.',
-    approach: "Make.com scenario runs on a weekly schedule. Xero API pulls the latest P&L and cash flow data. A Google Sheets template is populated and exported as a formatted PDF. The file is then attached to a pre-configured Asana task in the leadership review project with a timestamped note.",
-    before: ["Log into Xero and manually export the week's reports", 'Open Google Sheets and reformat the data into the report template', 'Export the formatted sheet as PDF', 'Attach to the correct Asana task and notify the team — 2+ hrs/week'],
-    after: ['Make.com runs automatically every Monday morning', 'Xero data pulled, formatted, and exported without intervention', 'PDF attached to Asana task with summary note automatically', 'Leadership review task ready before the team starts their day'],
+    time: '3 days', saved: 'Up to 24 hrs/week',
+    summary: 'A Make.com scenario that delivers the weekly Xero report to Asana on its own. Every Monday morning it pulls last week’s profit and loss and cash flow from Xero, writes them into a Google Sheets report template, turns the finished sheet into one clean report file, and attaches it to the leadership review task in Asana — then clears the sheet for next week. No exports, no copy and paste, no reminders.',
+    tools: ['Make.com', 'Xero API', 'Google Sheets', 'Asana'],
+    challenge: 'Every Monday the finance and ops team started the week copying and pasting: log into Xero, export the week’s reports, reformat everything in Google Sheets, save it as a PDF, attach it to the right Asana task, and tell the team. It took up to 24 hours of team time every week — and leadership still got the report late.',
+    approach: 'One Make.com scenario runs the whole job: every Monday at 7 AM it checks Asana for the task that starts this week’s report → Make calls the Xero API and pulls last week’s profit and loss and cash flow → a router splits the work into two paths → on the first path, an iterator writes the report into the Google Sheets template one line at a time → on the second path, a short sleep lets every row land, then the finished report is read back from the sheet → a text aggregator stitches the rows into one clean report file, uploaded to the leadership review task in Asana with a timestamped note → the sheet is cleared, ready for next Monday.',
+    before: ['Log into Xero and export the week’s reports', 'Reformat everything in Google Sheets and save it as a PDF', 'Attach it to the right Asana task and notify the team', 'Up to 24 hours of team time every week — and the report still landed late'],
+    after: ['Make runs every Monday morning on its own', 'The data is pulled, formatted, and attached without anyone touching it', 'The report lands on the leadership review task with a timestamped note', 'The review task is ready before the team starts their day'],
     architecture: [
-      { num: '1', title: 'Scheduled Trigger', desc: 'Make.com scenario fires on a weekly cron schedule (Monday 7 AM)' },
-      { num: '2', title: 'Xero Data Pull', desc: 'Xero API fetches P&L and cash flow report for the previous week' },
-      { num: '3', title: 'Google Sheets Population', desc: 'Financial data written into the pre-built Sheets report template' },
-      { num: '4', title: 'PDF Export', desc: 'Sheets exported as a formatted PDF via the Drive API' },
-      { num: '5', title: 'Asana Delivery', desc: 'PDF attached to the designated Asana task with a timestamped delivery note' }
+      { num: '1', title: 'Trigger', desc: 'Every Monday at 7 AM the scenario checks Asana for the task that starts this week’s report (Watch Completed Tasks)' },
+      { num: '2', title: 'Numbers', desc: 'Make calls the Xero API and pulls last week’s profit and loss and cash flow' },
+      { num: '3', title: 'Router + Rows', desc: 'A router splits the work into two paths; an iterator writes each line into the Google Sheets report template' },
+      { num: '4', title: 'Wait, then Read', desc: 'A short sleep gives every row time to land, then the finished report is read straight from the sheet' },
+      { num: '5', title: 'Deliver', desc: 'A text aggregator stitches the rows into one report file, uploaded to the leadership review task in Asana with a timestamped note' },
+      { num: '6', title: 'Clean Up', desc: 'The scenario clears the sheet so it’s empty and ready for next Monday' }
     ],
-    obstacles: ['Xero OAuth token refresh flow for unattended scheduled execution', 'Preserving Google Sheets formatting during programmatic data population', 'Mapping Xero account codes to the correct template rows across reporting periods', 'Asana task lookup to dynamically find the correct weekly review task'],
-    outcome: 'Weekly reporting overhead eliminated entirely. Reports land in Asana before business hours every Monday with zero manual work, saving 10+ hours per month.',
-    images: ['projects/Make/Xero-Asana-Googlesheet Integration.png']
+    obstacles: ['The Xero sign-in expires, so the scenario refreshes its own token with no one there to log in', 'Google Sheets had to keep its formatting while the data poured in', 'Xero account codes had to land on the right template rows, every period', 'Make had to find the right weekly task in Asana, not just any task'],
+    outcome: 'The weekly reporting work is gone. The report lands in Asana before business hours every Monday with zero manual work — up to 24 hours of team time back, every single week.',
+    images: ['projects/Make/Xero-Asana-Googlesheet Integration.png'],
+    video: 'projects/videos/xero-asana-report.mp4',
+    poster: 'projects/videos/xero-asana-report-poster.jpg'
   },
   'zapier-content-repurposing': {
     title: 'AI Content Repurposing',
