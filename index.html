@@ -2198,7 +2198,7 @@ input[type="range"].roi-range::-moz-range-thumb {
           </div>
           <div class="pcard-body">
             <div class="pcard-title">Inventory & Order Management Agent</div>
-            <p class="pcard-desc">Chat directly with your inventory via Slack to update stock or create orders. Bridges the gap between team communication and logistics spreadsheets in real-time.</p>
+            <p class="pcard-desc">An inventory agent that lives in Slack: the team sends a plain message and a Make AI agent checks stock, updates counts, and creates orders in Google Sheets — every change logged, the answer posted back in the thread.</p>
             <div class="pcard-tags"><span class="tag">Slack</span><span class="tag">Make AI Agents</span><span class="tag">Google Sheets</span></div>
           </div>
         </div>
@@ -3090,22 +3090,24 @@ const CASE_STUDIES = {
   'make-inventory-order': {
     title: 'Inventory & Order Management Agent',
     time: '4 days', saved: '12+ hrs/week',
-    summary: 'A conversational Slack agent that lets warehouse and ops teams query stock levels, update inventory counts, and create purchase orders via plain-language Slack messages — synced live to Google Sheets with no spreadsheet access required.',
-    tools: ['Make.com', 'Slack API', 'Google Sheets API', 'OpenAI GPT-4', 'Webhooks'],
-    challenge: 'The warehouse manager was sending daily emails to log stock changes, and the ops team was manually opening spreadsheets to look up inventory before every order. The process was slow, error-prone, and required everyone to have spreadsheet access.',
-    approach: 'Built a Make.com scenario triggered by Slack slash commands. Messages are parsed by GPT-4 for intent and entities (product, quantity, action). Reads and writes flow directly to a structured Google Sheets inventory ledger. Confirmations are posted back to the originating Slack thread.',
-    before: ['Email updates sent manually for each stock change', 'Open and search Google Sheets to check any inventory level', 'Create orders by manually editing spreadsheet rows', 'No audit trail for who changed what and when'],
-    after: ['Message @InventoryBot in Slack to query or update stock', 'Natural language processed and sheets updated instantly', 'Orders created from Slack with a single command', 'Full change log auto-maintained in a dedicated audit sheet'],
+    summary: 'An inventory agent that lives in Slack. The team just sends a message in plain words — “add forty boxes of A4 paper” — and a Make AI agent checks stock, updates counts, and creates orders in Google Sheets for them. Every change is written to an audit log, and a clear confirmation is posted right back in the same Slack thread. No spreadsheet needed.',
+    tools: ['Make.com', 'Make AI Agents', 'Slack', 'Google Sheets'],
+    challenge: 'A customer is waiting for an answer while the ops team digs through a spreadsheet just to see if one item is still in stock. The warehouse manager sent an email for every stock change, and before every order the ops team opened the sheet and searched it by hand. It was slow, mistakes slipped in, everyone needed access to the sheet, and nobody could tell who changed what, or when.',
+    approach: 'One Make.com scenario works like the counter at a hardware store — you ask, it checks the shelf, hands over what you need, and writes it in the logbook: Slack watches for new events and a filter lets only real messages through → the Make AI agent reads the message and pulls out the action, the product, and the quantity → it picks the right tool for the job: Search Inventory finds the item in Google Sheets, Update Stock changes the count, Create an Order adds a new order row → every change is written to a separate audit sheet with the time and the person → a clear confirmation is posted back in the same Slack thread.',
+    before: ['An email for every stock change', 'Opening the spreadsheet to check one item', 'Editing rows by hand to create orders', 'No record of who changed what, or when'],
+    after: ['Message @InventoryBot in Slack', 'The sheet updates instantly', 'Orders are created with one message', 'Every change is logged automatically'],
     architecture: [
-      { num: '1', title: 'Slack Webhook', desc: 'Slash command or @mention triggers the Make.com scenario via webhook' },
-      { num: '2', title: 'Intent Parsing', desc: 'GPT-4 extracts action type, product name, and quantity from the message' },
-      { num: '3', title: 'Sheets Read/Write', desc: 'Make reads or updates the inventory row in Google Sheets' },
-      { num: '4', title: 'Audit Logging', desc: 'Every change appended to a separate audit log sheet with timestamp and user' },
-      { num: '5', title: 'Slack Confirmation', desc: 'Formatted confirmation message posted back to the original Slack thread' }
+      { num: '1', title: 'Slack', desc: 'The scenario watches for new Slack events, and a filter lets only real messages through' },
+      { num: '2', title: 'AI Agent', desc: 'The Make AI agent reads the message and pulls out the action, the product, and the quantity' },
+      { num: '3', title: 'Tools', desc: 'The agent picks the right tool: Search Inventory, Update Stock, or Create an Order — each one working on the Google Sheets inventory' },
+      { num: '4', title: 'Logbook', desc: 'Every change is written to a separate audit sheet with the time and the person who made it' },
+      { num: '5', title: 'Answer', desc: 'A clear confirmation is posted right back in the same Slack thread' }
     ],
-    obstacles: ['Fuzzy product name matching when Slack messages use informal shorthand', 'Concurrent write protection to prevent race conditions on shared sheet rows', 'Handling out-of-stock and negative quantity edge cases gracefully', 'Slack OAuth token management for the workspace bot integration'],
-    outcome: 'Inventory queries and updates that took 10–15 minutes across email and spreadsheets now happen in seconds via Slack. The client saved 12+ hours per week and eliminated mis-entry errors.',
-    images: ['projects/Make/Inventory Order Management - Make.png']
+    obstacles: ['People type in shorthand, so the agent had to match nicknames to the right product', 'Two people could update the same row at the same time, so every write is protected', 'If stock would drop below zero, the agent says so instead of saving a wrong number'],
+    outcome: 'A lookup that used to take 10–15 minutes now takes seconds. The team got back more than 12 hours a week, and mis-entry errors are gone.',
+    images: ['projects/Make/Inventory Order Management - Make.png'],
+    video: 'projects/videos/inventory-order-agent.mp4',
+    poster: 'projects/videos/inventory-order-agent-poster.jpg'
   },
   'make-invoice-extractor': {
     title: 'Invoice Extractor Agent',
