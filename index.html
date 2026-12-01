@@ -623,6 +623,23 @@ footer {
   line-height: 1; transition: color 0.2s; background: none; border: none;
 }
 .lightbox-close:hover { color: #fff; }
+.lb-gallery-arrow, .lb-gallery-caption { display: none; }
+#cert-lightbox.gallery .lb-gallery-arrow {
+  display: flex; align-items: center; justify-content: center;
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(15,27,39,0.85); border: 1px solid rgba(255,255,255,0.25);
+  color: #fff; font-size: 2rem; line-height: 1; cursor: pointer;
+  transition: background 0.2s;
+}
+#cert-lightbox.gallery .lb-gallery-arrow:hover { background: rgba(61,69,170,0.85); }
+.lb-gallery-prev { left: 1.5rem; }
+.lb-gallery-next { right: 1.5rem; }
+#cert-lightbox.gallery .lb-gallery-caption {
+  display: block; position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.85);
+  background: rgba(15,27,39,0.85); padding: 0.45rem 1rem; border-radius: 999px; white-space: nowrap;
+}
 
 /* ══ TOOLS & PLATFORMS ══ */
 #tools { padding: 8rem 0; background: var(--bg2); transition: background 0.35s ease; overflow: hidden; }
@@ -1690,6 +1707,36 @@ input[type="range"].roi-range::-moz-range-thumb {
   font-family: var(--mono); font-size: 0.65rem; color: var(--muted2);
   letter-spacing: 0.06em; margin-top: 0.4rem; text-align: center;
 }
+.cs-gallery-stage { position: relative; }
+.cs-gallery-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15,27,39,0.82); border: 1px solid rgba(255,255,255,0.22);
+  color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer;
+  transition: background 0.2s;
+}
+.cs-gallery-arrow:hover { background: rgba(61,69,170,0.85); }
+.cs-gallery-arrow-prev { left: 0.75rem; }
+.cs-gallery-arrow-next { right: 0.75rem; }
+.cs-gallery-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-top: 0.9rem;
+}
+.cs-gallery-btn {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer;
+  background: var(--cyan-soft); border: 1px solid rgba(61,69,170,0.3); color: var(--heading);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.cs-gallery-btn:hover { background: var(--cyan); color: #fff; border-color: var(--cyan); }
+.cs-gallery-count { font-family: var(--mono); font-size: 0.72rem; color: var(--muted2); letter-spacing: 0.08em; }
+.cs-gallery-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 0.75rem; }
+.cs-gallery-dot {
+  width: 8px; height: 8px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--border2); border: none; transition: background 0.2s, transform 0.2s;
+}
+.cs-gallery-dot.active { background: var(--cyan); transform: scale(1.3); }
 @media (max-width: 600px) {
   .cs-hero { padding: 1.75rem 1.25rem 1.5rem; }
   .cs-body { padding: 0 1.25rem 2rem; }
@@ -2181,6 +2228,18 @@ input[type="range"].roi-range::-moz-range-thumb {
             <div class="pcard-title">RAG Workflow for Company Docs</div>
             <p class="pcard-desc">Retrieval-Augmented Generation system that lets teams ask natural-language questions about their Google Drive documents — turning a passive file store into an intelligent knowledge base.</p>
             <div class="pcard-tags"><span class="tag">n8n</span><span class="tag">RAG</span><span class="tag">Google Drive</span><span class="tag">LLM</span></div>
+          </div>
+        </div>
+
+        <div class="pcard" onclick="openCaseStudy('n8n-solar-lead-to-revenue')">
+          <div class="pcard-thumb">
+            <img src="projects/N8n/Solar Lead-to-Revenue/wf3-proposal-confirmation-payment-link.png" alt="Solar Lead-to-Revenue Automation" loading="lazy">
+            <div class="pcard-thumb-overlay"><div class="pcard-zoom-icon">View Case Study →</div></div>
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">Solar Lead-to-Revenue Automation</div>
+            <p class="pcard-desc">An end-to-end solar sales pipeline built as 7 connected n8n workflows — Tally lead intake, AI qualification, Pipedrive sync, auto-generated Google Docs proposals, Stripe payment links, and follow-ups that run on their own.</p>
+            <div class="pcard-tags"><span class="tag">n8n</span><span class="tag">Pipedrive</span><span class="tag">AI Qualification</span><span class="tag">Stripe</span></div>
           </div>
         </div>
 
@@ -2942,6 +3001,9 @@ input[type="range"].roi-range::-moz-range-thumb {
 <div id="cert-lightbox" onclick="closeCertLightbox()">
   <button class="lightbox-close" onclick="closeCertLightbox()" aria-label="Close">×</button>
   <img id="cert-lightbox-img" src="" alt="Certificate">
+  <button class="lb-gallery-arrow lb-gallery-prev" onclick="event.stopPropagation();csGalleryStep(-1)" aria-label="Previous screenshot">&#8249;</button>
+  <button class="lb-gallery-arrow lb-gallery-next" onclick="event.stopPropagation();csGalleryStep(1)" aria-label="Next screenshot">&#8250;</button>
+  <div class="lb-gallery-caption" id="lb-gallery-caption"></div>
 </div>
 
 <!-- CONTACT -->
@@ -2989,8 +3051,8 @@ input[type="range"].roi-range::-moz-range-thumb {
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo">AINaru<span>.</span> <span style="font-family:var(--body-font);font-weight:400;font-size:0.82rem;opacity:0.8">AI Automation Business Solutions</span></div>
-  <div class="footer-text">© 2026 Genaro C. Teoxon Jr. — All rights reserved.</div>
+  <div class="footer-logo">G! Next Solutions <span style="font-family:var(--body-font);font-weight:400;font-size:0.82rem;opacity:0.8">AI Automation Business Solutions</span></div>
+  <div class="footer-text">© 2026 G! Next Solutions — All rights reserved.</div>
   <div class="footer-text" style="color:var(--cyan);opacity:0.65">Marikina, PH · Remote Worldwide</div>
 </footer>
 
@@ -3086,6 +3148,36 @@ const CASE_STUDIES = {
     images: ['projects/N8n/RAG Workflow For Company Documents stored in Google Drive.png'],
     video: 'projects/videos/rag-company-docs.mp4',
     poster: 'projects/videos/rag-company-docs-poster.jpg'
+  },
+  'n8n-solar-lead-to-revenue': {
+    title: 'Solar Lead-to-Revenue Automation',
+    badge: '7 connected n8n workflows',
+    summary: 'A complete sales pipeline for a solar company, built as 7 connected n8n workflows. A Tally inquiry becomes a clean Pipedrive deal, gets qualified by AI, turns into a personalized Google Docs proposal sent by Gmail, collects the customer’s confirmation, creates a Stripe payment link, and moves the deal to Won when payment lands — with follow-ups, package changes, and custom quotes handled along the way.',
+    tools: ['n8n', 'Tally', 'Pipedrive', 'OpenRouter (GPT-4o mini)', 'Google Sheets', 'Google Docs', 'Gmail', 'Stripe', 'Slack'],
+    challenge: 'Collecting solar leads from a form was the easy part — everything after it was manual. Each lead had to be cleaned, checked for duplicates, entered into Pipedrive, read and scored by a salesperson, turned into a proposal by hand, followed up, and finally matched to a payment. Duplicate contacts piled up, proposals were slow, payment links were hard to tie back to the right deal, and commercial jobs with custom pricing broke the fixed-price flow.',
+    approach: 'Seven n8n workflows pass each lead from one step to the next, built on one rule: Pipedrive is the source of truth and Google Sheets is the operations mirror. New leads are validated and matched by email and phone before anything is created → GPT-4o mini (via OpenRouter) writes a summary, a priority, and a package recommendation → a Google Docs proposal is built from the Services tab and emailed as a PDF with confirm and change-package links → a confirmation creates a Stripe Checkout Session, or sends commercial jobs to a custom quote → the Stripe webhook moves the deal to Won → a scheduled monitor sends reminders, and package changes go through an internal approval before a revised proposal goes out. Slack alerts the team at every key step.',
+    before: ['Copy-paste every form submission into the CRM', 'Duplicate contacts and scattered deal records', 'A salesperson reads and scores every lead by hand', 'Each proposal written and formatted manually', 'Payment links sent by hand and matched to deals later'],
+    after: ['Leads validated and synced to Pipedrive automatically', 'Email and phone checked before any record is created', 'AI summary, priority, and package pick on every lead', 'Google Docs proposal generated and emailed as a PDF', 'Stripe payment links tied to the deal and proposal'],
+    architecture: [
+      { num: '1', title: 'Lead Intake + AI Qualification', desc: 'The Tally submission is validated, the Pipedrive person and deal are found or created, GPT-4o mini qualifies the lead, and the row is mirrored to Google Sheets' },
+      { num: '2', title: 'Proposal + Gmail', desc: 'Current package pricing from the Services tab fills a Google Docs template; the proposal PDF is emailed with confirm and change-package links' },
+      { num: '3', title: 'Confirmation + Payment Link', desc: 'The confirmation is matched to the lead row; fixed-price packages get a Stripe Checkout Session, custom-quote jobs go to the team' },
+      { num: '4', title: 'Stripe Payment → Won', desc: 'The Stripe webhook’s metadata matches the payment to the deal, updates Sheets, and moves the Pipedrive deal to Won' },
+      { num: '5', title: 'Follow-up Monitor', desc: 'On a schedule, stalled proposals and unpaid links get a reminder with the right link inside' },
+      { num: '6A', title: 'Package Change Request', desc: 'The customer picks a different package in Tally; the request is logged, the team is notified, and the old follow-up is paused' },
+      { num: '6B', title: 'Revision Approval', desc: 'Once the team approves the change, the proposal version goes up and a revised proposal is sent back through Workflow 2' }
+    ],
+    obstacles: ['Avoiding duplicate people and deals — every lead is searched by email and phone before anything is created', 'Matching customer replies and payments back to the right deal, using hidden Tally fields and Stripe metadata', 'Commercial jobs have no fixed price, so they skip Stripe and take a custom-quote path instead of breaking the flow', 'Keeping package changes controlled — customers can ask for one, but a person approves it before a revised proposal goes out', 'Bad data never fails silently — invalid payloads are logged to Sheets and flagged in Slack for manual review'],
+    outcome: 'Every lead now follows the same path from inquiry to payment. Each proposal has a status, each payment link is tied to a deal, and each follow-up and revision is tracked — so the sales team spends its time on conversations instead of copying data between tools.',
+    images: [
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf1-lead-intake-ai-qualification.png', caption: 'Workflow 1 — New Lead Intake + AI Qualification' },
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf2-google-docs-proposal-gmail.png', caption: 'Workflow 2 — Google Docs Proposal + Gmail' },
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf3-proposal-confirmation-payment-link.png', caption: 'Workflow 3 — Proposal Confirmation + Payment Link' },
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf4-stripe-payment-won.png', caption: 'Workflow 4 — Stripe Payment Confirmation + Won' },
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf5-follow-up-monitor.png', caption: 'Workflow 5 — Proposal and Payment Follow-up Monitor' },
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf6a-package-change-request.png', caption: 'Workflow 6A — Customer Package Change Request' },
+      { src: 'projects/N8n/Solar Lead-to-Revenue/wf6b-revision-approval.png', caption: 'Workflow 6B — Proposal Revision Approval' }
+    ]
   },
   'make-inventory-order': {
     title: 'Inventory & Order Management Agent',
@@ -3261,7 +3353,7 @@ function openCaseStudy(id) {
   if (!d) return;
   document.getElementById('cs-title').textContent = d.title;
   document.getElementById('cs-badges').innerHTML =
-    '<span class="cs-badge cs-badge-save">&#9889; ' + d.saved + ' saved</span>';
+    '<span class="cs-badge cs-badge-save">&#9889; ' + (d.badge || (d.saved + ' saved')) + '</span>';
   document.getElementById('cs-summary').textContent = d.summary;
   document.getElementById('cs-tools').innerHTML = d.tools.map(t => '<span class="cs-tool-tag">' + t + '</span>').join('');
   document.getElementById('cs-challenge').textContent = d.challenge;
@@ -3274,8 +3366,32 @@ function openCaseStudy(id) {
     '<div class="cs-arch-step"><div class="cs-arch-num">' + s.num + '</div><div><div class="cs-arch-title">' + s.title + '</div><div class="cs-arch-desc">' + s.desc + '</div></div></div>').join('');
   document.getElementById('cs-obstacles').innerHTML = d.obstacles.map(o => '<li>' + o + '</li>').join('');
   document.getElementById('cs-outcome').textContent = d.outcome;
-  document.getElementById('cs-visuals').innerHTML = d.images.map(src =>
-    '<div><img class="cs-visual-img" src="' + src + '" alt="' + d.title + ' workflow" loading="lazy" onclick="event.stopPropagation();openCertLightbox(\'' + src + '\')"><div class="cs-visual-caption">' + d.title + ' — workflow screenshot</div></div>').join('');
+  const imgs = d.images.map(im => typeof im === 'string'
+    ? { src: im, caption: d.title + ' — workflow screenshot' } : im);
+  csGallery = { title: d.title, items: imgs, i: 0 };
+  if (imgs.length > 1) {
+    document.getElementById('cs-visuals').innerHTML =
+      '<div class="cs-gallery">' +
+        '<div class="cs-gallery-stage">' +
+          '<img class="cs-visual-img" id="cs-gallery-img" alt="" onclick="event.stopPropagation();openGalleryLightbox()">' +
+          '<button class="cs-gallery-arrow cs-gallery-arrow-prev" onclick="event.stopPropagation();csGalleryStep(-1)" aria-label="Previous screenshot">&#8249;</button>' +
+          '<button class="cs-gallery-arrow cs-gallery-arrow-next" onclick="event.stopPropagation();csGalleryStep(1)" aria-label="Next screenshot">&#8250;</button>' +
+        '</div>' +
+        '<div class="cs-gallery-nav">' +
+          '<button class="cs-gallery-btn" onclick="event.stopPropagation();csGalleryStep(-1)">&larr; Previous</button>' +
+          '<div class="cs-gallery-count" id="cs-gallery-count"></div>' +
+          '<button class="cs-gallery-btn" onclick="event.stopPropagation();csGalleryStep(1)">Next &rarr;</button>' +
+        '</div>' +
+        '<div class="cs-visual-caption" id="cs-gallery-caption"></div>' +
+        '<div class="cs-gallery-dots" id="cs-gallery-dots">' +
+          imgs.map((_, k) => '<button class="cs-gallery-dot" onclick="event.stopPropagation();csGalleryGo(' + k + ')" aria-label="Screenshot ' + (k+1) + '"></button>').join('') +
+        '</div>' +
+      '</div>';
+    csGalleryGo(0);
+  } else {
+    document.getElementById('cs-visuals').innerHTML = imgs.map(im =>
+      '<div><img class="cs-visual-img" src="' + im.src + '" alt="' + d.title + ' workflow" loading="lazy" onclick="event.stopPropagation();openCertLightbox(\'' + im.src + '\')"><div class="cs-visual-caption">' + im.caption + '</div></div>').join('');
+  }
   const modal = document.getElementById('cs-modal');
   modal.classList.add('open');
   modal.scrollTop = 0;
@@ -3296,7 +3412,38 @@ function openCaseStudy(id) {
   }
 }
 
+/* ── Case-study screenshot gallery (Previous / Next) ── */
+let csGallery = null;
+let lbGallery = false;
+function csGalleryGo(k) {
+  if (!csGallery || !csGallery.items.length) return;
+  const n = csGallery.items.length;
+  csGallery.i = ((k % n) + n) % n;
+  const it = csGallery.items[csGallery.i];
+  const img = document.getElementById('cs-gallery-img');
+  if (img) {
+    img.src = it.src;
+    img.alt = it.caption;
+    document.getElementById('cs-gallery-count').textContent = (csGallery.i + 1) + ' / ' + n;
+    document.getElementById('cs-gallery-caption').textContent = it.caption;
+    document.querySelectorAll('#cs-gallery-dots .cs-gallery-dot').forEach((b, j) =>
+      b.classList.toggle('active', j === csGallery.i));
+  }
+  if (lbGallery) {
+    document.getElementById('cert-lightbox-img').src = it.src;
+    document.getElementById('lb-gallery-caption').textContent = it.caption + '  ·  ' + (csGallery.i + 1) + ' / ' + n;
+  }
+}
+function csGalleryStep(dir) { if (csGallery) csGalleryGo(csGallery.i + dir); }
+function openGalleryLightbox() {
+  lbGallery = true;
+  document.getElementById('cert-lightbox').classList.add('gallery');
+  openCertLightbox(csGallery.items[csGallery.i].src);
+  csGalleryGo(csGallery.i);
+}
+
 function closeCaseStudy() {
+  csGallery = null;
   const v = document.getElementById('cs-video');
   if (v && v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
   document.getElementById('cs-video-wrap').classList.remove('show');
@@ -3328,7 +3475,16 @@ function closeProjLightbox() {
   document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeProjLightbox(); closeCertLightbox(); closeCaseStudy(); }
+  if (e.key === 'Escape') {
+    // Close the zoomed screenshot first; a second Escape closes the case study.
+    if (document.getElementById('cert-lightbox').classList.contains('open')) { closeCertLightbox(); return; }
+    closeProjLightbox(); closeCaseStudy();
+  }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && csGallery && csGallery.items.length > 1 &&
+      document.getElementById('cs-modal').classList.contains('open')) {
+    e.preventDefault();
+    csGalleryStep(e.key === 'ArrowLeft' ? -1 : 1);
+  }
 });
 
 const root = document.documentElement;
@@ -3479,7 +3635,8 @@ function openCertLightbox(src) {
   document.body.style.overflow = 'hidden';
 }
 function closeCertLightbox() {
-  document.getElementById('cert-lightbox').classList.remove('open');
+  lbGallery = false;
+  document.getElementById('cert-lightbox').classList.remove('open', 'gallery');
   if (!document.getElementById('cs-modal').classList.contains('open')) {
     document.body.style.overflow = '';
   }
