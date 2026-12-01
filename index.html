@@ -2167,7 +2167,7 @@ input[type="range"].roi-range::-moz-range-thumb {
           </div>
           <div class="pcard-body">
             <div class="pcard-title">ASMR Video Creator</div>
-            <p class="pcard-desc">Automated content pipeline that generates, assembles, and exports ASMR-style videos end-to-end — from concept to ready-to-publish video without manual production steps.</p>
+            <p class="pcard-desc">Scheduled n8n pipeline where Gemini writes the idea, Vertex AI renders the video, and finished clips post to Facebook and YouTube on their own — no camera, no editing, no upload button.</p>
             <div class="pcard-tags"><span class="tag">n8n</span><span class="tag">AI Generation</span><span class="tag">Content Automation</span></div>
           </div>
         </div>
@@ -3044,23 +3044,26 @@ const CASE_STUDIES = {
   'n8n-asmr-video-creator': {
     title: 'ASMR Video Creator',
     time: '7 days', saved: '20+ hrs/week',
-    summary: 'A fully automated content pipeline that takes a single keyword prompt and produces a complete ASMR-style video — script, voiceover, visuals, and final edit — ready to publish without any manual production steps.',
-    tools: ['n8n', 'ElevenLabs', 'Pexels API', 'OpenAI GPT-4', 'FFmpeg', 'Google Drive'],
-    challenge: 'The client was publishing 5 ASMR videos per week, each requiring 4+ hours of manual work: writing scripts, recording audio, sourcing royalty-free clips, and editing in post. The process was a bottleneck that limited growth.',
-    approach: "Built an n8n workflow where a keyword input triggers the full pipeline: GPT-4 generates the script → ElevenLabs synthesizes the voiceover → Pexels API fetches matching visuals → a custom FFmpeg node assembles the final video → output is saved to Google Drive for review.",
-    before: ['Write script manually for each video concept', 'Record or source voiceover audio separately', 'Search Pexels manually for matching b-roll', 'Edit everything together in a video editor — 4+ hrs per video'],
-    after: ['Enter a keyword — pipeline runs automatically end-to-end', 'Script, audio, visuals, and edit all generated without intervention', 'Final video ready in Google Drive within minutes', 'Scale to 20+ videos/week with zero additional effort'],
+    summary: 'An n8n workflow that makes and posts ASMR videos on its own. On a schedule, Gemini writes a fresh video idea, Google’s video model on Vertex AI renders the clip, quality checks catch anything blocked or broken, and the finished video is posted to Facebook and YouTube — no camera, no editing, no upload button.',
+    tools: ['n8n', 'Google Gemini', 'Vertex AI (video model)', 'Google Cloud', 'Facebook Graph API', 'YouTube'],
+    challenge: 'The client was publishing 5 ASMR videos per week, each taking 4+ hours of manual work: writing the script, recording the audio, hunting for clips, and editing it all together. Every new video meant another afternoon of work, so the channel could only grow as fast as one person could edit.',
+    approach: 'A scheduled n8n workflow runs the whole pipeline: Gemini writes the video prompt and an output parser keeps the title, scene, and caption in a clean format → the workflow builds a secure token and trades it for a Google Cloud access pass → the prompt goes to Google’s video model on Vertex AI → a wait-and-check loop polls until the clip is done → safety-filter and error checks stop bad videos → the video is converted to a file and posted to Facebook and uploaded to YouTube at the same time.',
+    before: ['Write every script by hand', 'Record the voiceover separately', 'Search for matching clips manually', 'Spend 4+ hours editing each video, then upload it yourself'],
+    after: ['Set it once — the pipeline runs on its own schedule', 'The idea, the video, and the checks happen without anyone touching them', 'Blocked or failed videos never go live', 'Every video posted to Facebook and YouTube in minutes'],
     architecture: [
-      { num: '1', title: 'Keyword Input', desc: 'Trigger via form submission or scheduled batch list of keywords' },
-      { num: '2', title: 'Script Generation', desc: 'GPT-4 writes an ASMR-optimized script for the given topic' },
-      { num: '3', title: 'Audio Synthesis', desc: 'ElevenLabs renders the script as a high-quality ASMR voiceover' },
-      { num: '4', title: 'Visual Sourcing', desc: 'Pexels API fetches royalty-free video clips matching the script themes' },
-      { num: '5', title: 'Video Assembly', desc: 'FFmpeg combines audio and visuals into the final MP4 file' },
-      { num: '6', title: 'Drive Upload', desc: 'Finished video uploaded to Google Drive, ready for review or direct publish' }
+      { num: '1', title: 'Schedule', desc: 'The workflow wakes up on a timer — no one has to start it' },
+      { num: '2', title: 'Idea', desc: 'Gemini writes a fresh ASMR video prompt; an output parser returns the title, scene, and caption' },
+      { num: '3', title: 'Sign-in', desc: 'A signed JWT is exchanged for a Google Cloud access token on every run' },
+      { num: '4', title: 'Video', desc: 'The prompt is sent to Google’s video model on Vertex AI and the clip starts rendering' },
+      { num: '5', title: 'Wait Loop', desc: 'The workflow waits, checks if the video is done, and loops until the clip is ready' },
+      { num: '6', title: 'Quality Checks', desc: 'Videos blocked by a safety filter or ending in an error are stopped before posting' },
+      { num: '7', title: 'Upload', desc: 'The video is turned into a file, posted to Facebook, and uploaded to YouTube at the same time' }
     ],
-    obstacles: ['ElevenLabs audio sync timing with variable-length visual clips', 'Pexels API result relevance — built keyword expansion logic for better matches', 'FFmpeg execution within n8n using a custom Code node and subprocess call', 'Managing temporary file storage and cleanup between pipeline stages'],
-    outcome: 'Production time per video dropped from 4+ hours to under 10 minutes. The client scaled from 5 to 20+ videos per week, reclaiming 20+ hours weekly.',
-    images: ['projects/N8n/ASMR Video Creator.png']
+    obstacles: ['Video generation takes a while — the workflow waits and re-checks instead of giving up', 'Google Cloud access tokens expire, so a fresh one is made on every run', 'Blocked or failed videos had to be caught so nothing broken ever goes live', 'Keeping Gemini’s output in a fixed format so every step downstream gets clean fields'],
+    outcome: 'Production time per video dropped from over 4 hours to under 10 minutes. The client went from 5 videos a week to more than 20, and got back over 20 hours every week.',
+    images: ['projects/N8n/ASMR Video Creator.png'],
+    video: 'projects/videos/asmr-video-creator.mp4',
+    poster: 'projects/videos/asmr-video-creator-poster.jpg'
   },
   'n8n-rag-workflow': {
     title: 'RAG Workflow for Company Docs',
