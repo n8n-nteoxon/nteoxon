@@ -2231,13 +2231,13 @@ input[type="range"].roi-range::-moz-range-thumb {
           </div>
         </div>
 
-        <div class="pcard" onclick="openCaseStudy('n8n-solar-lead-to-revenue')">
+        <div class="pcard" onclick="openCaseStudy('n8n-solar-sales-pipeline')">
           <div class="pcard-thumb">
-            <img src="projects/N8n/Solar Lead-to-Revenue/wf3-proposal-confirmation-payment-link.png" alt="Solar Lead-to-Revenue Automation" loading="lazy">
+            <img src="projects/N8n/Solar Sales Pipeline/wf3-proposal-confirmation-payment-link.png" alt="Solar Sales Pipeline Automation" loading="lazy">
             <div class="pcard-thumb-overlay"><div class="pcard-zoom-icon">View Case Study →</div></div>
           </div>
           <div class="pcard-body">
-            <div class="pcard-title">Solar Lead-to-Revenue Automation</div>
+            <div class="pcard-title">Solar Sales Pipeline Automation</div>
             <p class="pcard-desc">An end-to-end solar sales pipeline built as 7 connected n8n workflows — Tally lead intake, AI qualification, Pipedrive sync, auto-generated Google Docs proposals, Stripe payment links, and follow-ups that run on their own.</p>
             <div class="pcard-tags"><span class="tag">n8n</span><span class="tag">Pipedrive</span><span class="tag">AI Qualification</span><span class="tag">Stripe</span></div>
           </div>
@@ -3149,8 +3149,8 @@ const CASE_STUDIES = {
     video: 'projects/videos/rag-company-docs.mp4',
     poster: 'projects/videos/rag-company-docs-poster.jpg'
   },
-  'n8n-solar-lead-to-revenue': {
-    title: 'Solar Lead-to-Revenue Automation',
+  'n8n-solar-sales-pipeline': {
+    title: 'Solar Sales Pipeline Automation',
     badge: '7 connected n8n workflows',
     summary: 'A complete sales pipeline for a solar company, built as 7 connected n8n workflows. A Tally inquiry becomes a clean Pipedrive deal, gets qualified by AI, turns into a personalized Google Docs proposal sent by Gmail, collects the customer’s confirmation, creates a Stripe payment link, and moves the deal to Won when payment lands — with follow-ups, package changes, and custom quotes handled along the way.',
     tools: ['n8n', 'Tally', 'Pipedrive', 'OpenRouter (GPT-4o mini)', 'Google Sheets', 'Google Docs', 'Gmail', 'Stripe', 'Slack'],
@@ -3170,13 +3170,13 @@ const CASE_STUDIES = {
     obstacles: ['Avoiding duplicate people and deals — every lead is searched by email and phone before anything is created', 'Matching customer replies and payments back to the right deal, using hidden Tally fields and Stripe metadata', 'Commercial jobs have no fixed price, so they skip Stripe and take a custom-quote path instead of breaking the flow', 'Keeping package changes controlled — customers can ask for one, but a person approves it before a revised proposal goes out', 'Bad data never fails silently — invalid payloads are logged to Sheets and flagged in Slack for manual review'],
     outcome: 'Every lead now follows the same path from inquiry to payment. Each proposal has a status, each payment link is tied to a deal, and each follow-up and revision is tracked — so the sales team spends its time on conversations instead of copying data between tools.',
     images: [
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf1-lead-intake-ai-qualification.png', caption: 'Workflow 1 — New Lead Intake + AI Qualification' },
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf2-google-docs-proposal-gmail.png', caption: 'Workflow 2 — Google Docs Proposal + Gmail' },
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf3-proposal-confirmation-payment-link.png', caption: 'Workflow 3 — Proposal Confirmation + Payment Link' },
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf4-stripe-payment-won.png', caption: 'Workflow 4 — Stripe Payment Confirmation + Won' },
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf5-follow-up-monitor.png', caption: 'Workflow 5 — Proposal and Payment Follow-up Monitor' },
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf6a-package-change-request.png', caption: 'Workflow 6A — Customer Package Change Request' },
-      { src: 'projects/N8n/Solar Lead-to-Revenue/wf6b-revision-approval.png', caption: 'Workflow 6B — Proposal Revision Approval' }
+      { src: 'projects/N8n/Solar Sales Pipeline/wf1-lead-intake-ai-qualification.png', caption: 'Workflow 1 — New Lead Intake + AI Qualification' },
+      { src: 'projects/N8n/Solar Sales Pipeline/wf2-google-docs-proposal-gmail.png', caption: 'Workflow 2 — Google Docs Proposal + Gmail' },
+      { src: 'projects/N8n/Solar Sales Pipeline/wf3-proposal-confirmation-payment-link.png', caption: 'Workflow 3 — Proposal Confirmation + Payment Link' },
+      { src: 'projects/N8n/Solar Sales Pipeline/wf4-stripe-payment-won.png', caption: 'Workflow 4 — Stripe Payment Confirmation + Won' },
+      { src: 'projects/N8n/Solar Sales Pipeline/wf5-follow-up-monitor.png', caption: 'Workflow 5 — Proposal and Payment Follow-up Monitor' },
+      { src: 'projects/N8n/Solar Sales Pipeline/wf6a-package-change-request.png', caption: 'Workflow 6A — Customer Package Change Request' },
+      { src: 'projects/N8n/Solar Sales Pipeline/wf6b-revision-approval.png', caption: 'Workflow 6B — Proposal Revision Approval' }
     ]
   },
   'make-inventory-order': {
