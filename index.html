@@ -1149,26 +1149,6 @@ input[type="range"].roi-range::-moz-range-thumb {
   .pill-nav__item.is-hovered { color: var(--cyan) !important; }
 }
 
-/* Portfolio tabs: horizontal scroll so they never overflow */
-@media (max-width: 700px) {
-  .portfolio-tabs {
-    max-width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    justify-content: flex-start;
-    border-radius: 14px;
-    margin-left: 0;
-    margin-right: 0;
-  }
-  .portfolio-tabs::-webkit-scrollbar { display: none; }
-  .ptab-btn {
-    padding: 0.7rem 1.25rem;
-    font-size: 0.8rem;
-    flex-shrink: 0;
-  }
-}
-
 /* ≤600px fixes */
 @media (max-width: 600px) {
   /* Contact heading: allow wrapping */
@@ -1265,6 +1245,28 @@ input[type="range"].roi-range::-moz-range-thumb {
 .ptab-btn:hover { color: var(--heading); background: var(--card-hover); }
 .ptab-btn.active { background: var(--cyan); color: #fff; box-shadow: 0 4px 20px rgba(59,130,246,0.45); }
 .ptab-logo { width: 24px; height: 24px; object-fit: contain; border-radius: 3px; }
+
+/* Portfolio tabs on mobile: horizontal scroll starting at the first tab.
+   Must come AFTER the base rules above, or their centering wins and the
+   first (n8n) tab overflows off the left edge where it can't be scrolled to. */
+@media (max-width: 700px) {
+  .portfolio-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    border-radius: 14px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .portfolio-tabs::-webkit-scrollbar { display: none; }
+  .ptab-btn {
+    padding: 0.7rem 1.25rem;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+}
 
 .portfolio-notice {
   display: flex; align-items: center; gap: 0.75rem;
